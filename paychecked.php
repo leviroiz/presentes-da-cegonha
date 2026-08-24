@@ -1,6 +1,10 @@
-
-<!DOCTYPE php>
-  <php lang="pt-br">
+<?php
+require_once __DIR__ . '/config/bootstrap.php';
+require_customer();
+$flash = pull_flash();
+?>
+<!DOCTYPE html>
+  <html lang="pt-br">
     <head>
       <meta charset="UTF-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -73,9 +77,9 @@
 
     <main>
       <!-- MEIO DA TELA -->
-      <h1 class="h1"><img src="./icons/checkmofi.png" id="h1img"><br>Compra Finalizada!</h1>
-      <p id="parágrafo">Parabéns! Seu pagamento foi realizado com sucesso e sua compra já foi efetuada.
-       Sua encomenda <br> será enviada e chegará em breve em sua residência.</p>
+      <h1 class="h1"><img src="./icons/checkmofi.png" id="h1img" alt=""><br>Pedido registrado!</h1>
+      <p id="parágrafo"><?php echo e($flash['message'] ?? 'A simulação foi concluída com sucesso.'); ?><br>
+       Nenhuma cobrança real foi processada.</p>
       </h1> 
     </main>
 
@@ -130,4 +134,4 @@
   <!--LINK JAVA -->
   <script src="./alljs/script.js"></script>
 </body>
-  </php>
+  </html>

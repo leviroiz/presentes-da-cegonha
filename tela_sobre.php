@@ -1,6 +1,6 @@
-
-<!DOCTYPE php>
-  <php lang="pt-br">
+<?php require_once __DIR__ . '/config/bootstrap.php'; ?>
+<!DOCTYPE html>
+  <html lang="pt-br">
     <head>
       <meta charset="UTF-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -140,4 +140,4 @@
   <!--LINK JAVA -->
   <script src="./alljs/script.js"></script>
 </body>
-  </php>
+  </html>
