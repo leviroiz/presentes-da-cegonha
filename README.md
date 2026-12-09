@@ -45,7 +45,7 @@ The `main` branch contains the modernized version.
 | State-changing operations through GET | POST + authorization + CSRF |
 | Scattered session validation | Reusable authentication guards |
 | Browser input treated as trusted | Critical values validated server-side |
-| Order and stock operations separated | Transactional order and stock update |
+| Orders recorded without reducing stock | Transactional order and stock update |
 | Personal/sample operational data | Sanitized synthetic data |
 | Client-side social login | Removed until secure server-side validation exists |
 | Manual local setup | Reproducible Docker environment |
