@@ -205,6 +205,7 @@ They validate behavior including:
 - product editing
 - product deletion
 - database persistence
+- storefront names and prices matching the database
 - CSRF enforcement
 - demonstration order creation
 - server-side product pricing
