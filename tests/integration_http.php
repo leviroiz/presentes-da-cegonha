@@ -124,6 +124,28 @@ function csrf_from(string $html): string
     return html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
 }
 
+/**
+ * Cards da vitrine, com o preço no formato do banco: "R$ 1.234,56" vira "1234.56".
+ *
+ * @return list<array{id: int, nome: string, preco: string}>
+ */
+function storefront_cards(string $html): array
+{
+    preg_match_all(
+        '~class="card-title">([^<]*)</span>\s*<p[^>]*>([^<]*)</p>'
+            . '.*?tela_pagamento\.php(?:\?|%3F)produto_id(?:=|%3D)(\d+)~s',
+        $html,
+        $matches,
+        PREG_SET_ORDER
+    );
+
+    return array_map(static fn (array $card): array => [
+        'id' => (int) $card[3],
+        'nome' => html_entity_decode($card[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+        'preco' => number_format((int) preg_replace('/\D+/', '', $card[2]) / 100, 2, '.', ''),
+    ], $matches);
+}
+
 function connect_database(): mysqli
 {
     $connection = new mysqli(
@@ -171,7 +193,8 @@ $adminLogin = 'integration_admin';
 $adminPassword = 'AdminIntegration!123';
 $productOriginal = 'Produto integração CI';
 $productEdited = 'Produto integração CI editado';
-$orderProduct = 'Produto pedido integração CI';
+// Os caracteres especiais provam que a vitrine escapa o nome digitado no painel.
+$orderProduct = 'Produto <pedido> & integração CI';
 $productNames = [$productOriginal, $productEdited, $orderProduct];
 $database = null;
 
@@ -332,6 +355,25 @@ try {
     $orderProductRow = $orderProductSelect->get_result()->fetch_assoc();
     assert_true(is_array($orderProductRow), 'O produto de teste do pedido não foi persistido.');
     $orderProductId = (int) $orderProductRow['id_produto'];
+
+    $catalog = $database->query('SELECT id_produto, nome, preco FROM tb_produtos')->fetch_all(MYSQLI_ASSOC);
+    foreach (['index.php' => new HttpClient($baseUrl), 'home.php' => $customer] as $page => $visitor) {
+        $cards = storefront_cards($visitor->request('GET', $page)['body']);
+
+        foreach (['preco', 'nome'] as $field) {
+            $stored = array_column($catalog, $field, 'id_produto');
+            $shown = array_column($cards, $field, 'id');
+            // Compara só o que diverge, para a falha apontar os produtos errados.
+            assert_same_value(
+                array_diff_assoc($stored, $shown),
+                array_diff_assoc($shown, $stored),
+                "O campo {$field} em {$page} diverge do banco."
+            );
+        }
+
+        assert_same_value(count($catalog), count($cards), "{$page} deveria ter um card por produto.");
+    }
+    echo "PASS: vitrine com os mesmos produtos, nomes e preços do banco.\n";
 
     $paymentPage = $customer->request('GET', 'tela_pagamento.php?produto_id=' . $orderProductId);
     assert_same_value(200, $paymentPage['status'], 'A tela de pedido não foi carregada.');
