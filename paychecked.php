@@ -2,6 +2,9 @@
 require_once __DIR__ . '/config/bootstrap.php';
 require_customer();
 $flash = pull_flash();
+if (($flash['type'] ?? '') !== 'success') {
+    redirect('home.php');
+}
 ?>
 <!DOCTYPE html>
   <html lang="pt-br">
@@ -78,7 +81,7 @@ $flash = pull_flash();
     <main>
       <!-- MEIO DA TELA -->
       <h1 class="h1"><img src="./icons/checkmofi.png" id="h1img" alt=""><br>Pedido registrado!</h1>
-      <p id="parágrafo"><?php echo e($flash['message'] ?? 'A simulação foi concluída com sucesso.'); ?><br>
+      <p id="parágrafo"><?php echo e($flash['message']); ?><br>
        Nenhuma cobrança real foi processada.</p>
       </h1> 
     </main>

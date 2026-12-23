@@ -377,6 +377,23 @@ try {
 
     $paymentPage = $customer->request('GET', 'tela_pagamento.php?produto_id=' . $orderProductId);
     assert_same_value(200, $paymentPage['status'], 'A tela de pedido não foi carregada.');
+
+    assert_redirect($customer->request('GET', 'paychecked.php'), 'home.php', 'A confirmação apareceu sem pedido.');
+    $refusedPayment = $customer->request('POST', 'pagamentobd.php', [
+        'csrf_token' => csrf_from($paymentPage['body']),
+        'id_produto' => $orderProductId,
+    ]);
+    assert_redirect(
+        $refusedPayment,
+        'tela_pagamento.php?produto_id=' . $orderProductId,
+        'O pedido sem endereço deveria ser recusado.'
+    );
+    assert_redirect(
+        $customer->request('GET', 'paychecked.php'),
+        'home.php',
+        'A confirmação apareceu depois de um pedido recusado.'
+    );
+
     $payment = $customer->request('POST', 'pagamentobd.php', [
         'csrf_token' => csrf_from($paymentPage['body']),
         'id_produto' => $orderProductId,
