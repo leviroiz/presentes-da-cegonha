@@ -17,7 +17,6 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
       
       <!-- LINK CSS -->
-      <link rel="stylesheet" href="./allcss/styles.css">
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -25,7 +24,6 @@
     <link rel="stylesheet" href="./css/carrinho.css">
 
       <!-- LINK JAVA  -->
-      <script src="./alljs/script.js"></script>
       <script src="./js/cegonha.js"></script>
       <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
     

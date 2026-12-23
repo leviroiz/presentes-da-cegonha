@@ -130,8 +130,5 @@ $flash = pull_flash();
 
   <!--JavaScript at end of body f or optimized loading-->
   <script type="text/javascript" src="js/materialize.min.js"></script>
-
-  <!--LINK JAVA -->
-  <script src="./alljs/script.js"></script>
 </body>
   </html>

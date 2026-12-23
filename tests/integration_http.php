@@ -415,6 +415,25 @@ try {
         'A confirmação de sucesso não foi exibida.'
     );
     echo "PASS: pedido transacional, preço no servidor e baixa de estoque.\n";
+
+    $pages = ['paychecked.php' => $confirmation['body']];
+    foreach (['index.php', 'home.php', 'carrinho.php', 'tela_sobre.php'] as $page) {
+        $pages[$page] = $customer->request('GET', $page)['body'];
+    }
+
+    $brokenAssets = [];
+    foreach ($pages as $page => $html) {
+        preg_match_all('~<(?:script|link|img)\b[^>]*\s(?:src|href)="(?!https?:)([^"]+)"~', $html, $assets);
+        assert_true($assets[1] !== [], "Nenhum arquivo local encontrado em {$page}.");
+
+        foreach (array_unique($assets[1]) as $asset) {
+            if ($customer->request('GET', $asset)['status'] !== 200) {
+                $brokenAssets[] = "{$page}: {$asset}";
+            }
+        }
+    }
+    assert_same_value([], $brokenAssets, 'Há páginas usando arquivos que não existem.');
+    echo "PASS: páginas da loja sem arquivo quebrado.\n";
     echo "Integração HTTP com MariaDB: OK.\n";
 } catch (Throwable $exception) {
     fwrite(STDERR, "Integração HTTP com MariaDB: FALHOU. {$exception->getMessage()}\n");
