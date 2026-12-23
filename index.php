@@ -77,7 +77,7 @@ $products = storefront_products();
 
 
                 <li><a href="index.php">Home</a></li>
-                <li><a href="./paychecked.php">Sobre</a></li>
+                <li><a href="./tela_sobre.php">Sobre</a></li>
                 <li><a href="./login.php">Login</a></li>
                 <li><a href="./cadastrar_produto.php">Cadastro</a></li>
                 

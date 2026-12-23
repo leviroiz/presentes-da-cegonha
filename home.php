@@ -77,7 +77,7 @@ $flash = pull_flash();
                 <i class="material-icons" style="margin-top: 6.5px;">close</i>
               </div>
                 <li><a href="index.php">Home</a></li>
-                <li><a href="./paychecked.php">Sobre</a></li>
+                <li><a href="./tela_sobre.php">Sobre</a></li>
                 <li><a href="./login.php">Login</a></li>
                 <li><a href="./cadastro_cliente.php">Cadastro</a></li>
                 

@@ -431,9 +431,16 @@ try {
                 $brokenAssets[] = "{$page}: {$asset}";
             }
         }
+
+        preg_match_all('~<a href="([^"]*)"[^>]*>Sobre</a>~', $html, $aboutLinks);
+        assert_same_value(
+            ['./tela_sobre.php'],
+            array_values(array_unique($aboutLinks[1])),
+            "O menu Sobre de {$page} deveria levar só à página Sobre."
+        );
     }
     assert_same_value([], $brokenAssets, 'Há páginas usando arquivos que não existem.');
-    echo "PASS: páginas da loja sem arquivo quebrado.\n";
+    echo "PASS: páginas da loja sem arquivo quebrado e com o menu Sobre correto.\n";
     echo "Integração HTTP com MariaDB: OK.\n";
 } catch (Throwable $exception) {
     fwrite(STDERR, "Integração HTTP com MariaDB: FALHOU. {$exception->getMessage()}\n");
