@@ -25,8 +25,6 @@ $products = storefront_products();
 
        <!-- LINK JAVA -->
       <script src="./cegonha.js"></script>
-      <script src="./alljs/script.js"></script>
-      <script src="./alljs/jquery.js"></script>
       <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
     
       <title>Tela Principal</title>
@@ -79,7 +77,7 @@ $products = storefront_products();
 
 
                 <li><a href="index.php">Home</a></li>
-                <li><a href="./paychecked.php">Sobre</a></li>
+                <li><a href="./tela_sobre.php">Sobre</a></li>
                 <li><a href="./login.php">Login</a></li>
                 <li><a href="./cadastrar_produto.php">Cadastro</a></li>
                 

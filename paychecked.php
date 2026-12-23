@@ -2,6 +2,9 @@
 require_once __DIR__ . '/config/bootstrap.php';
 require_customer();
 $flash = pull_flash();
+if (($flash['type'] ?? '') !== 'success') {
+    redirect('home.php');
+}
 ?>
 <!DOCTYPE html>
   <html lang="pt-br">
@@ -50,7 +53,7 @@ $flash = pull_flash();
             <!-- MENU DESKTPOP -->
             <ul class="right hide-on-med-and-down" id="menu-desk" style="margin-top: 30px; margin-right: 155px; position: relative">
                 <li><a href="index.php" style="margin-right: 10px; font-size: 18px; font-family: 'Rubik', sans-serif;">Home</a></li>
-                <li><a href="./paychecked.php" style="margin-right:10px; font-size:18; font-family: 'Rubik', sans-serif;">Sobre</a></li>
+                <li><a href="./tela_sobre.php" style="margin-right:10px; font-size:18; font-family: 'Rubik', sans-serif;">Sobre</a></li>
                 <li><a href="login.php" style="font-size:18; font-family: 'Rubik', sans-serif;">Login</a></li>
                 <li><a href="./cadastro_cliente.php" style="margin-right:10px; font-size:18; font-family: 'Rubik', sans-serif;">Cadastrar</a></li>
             </ul>
@@ -66,7 +69,7 @@ $flash = pull_flash();
                 <i class="material-icons" style="margin-top: 6.5px;">close</i>
               </div>
                 <li><a href="index.php">Home</a></li>
-                <li><a href="">Sobre</a></li>
+                <li><a href="./tela_sobre.php">Sobre</a></li>
                 <li><a href="">Contatos</a></li>
                 <li><a href="login.php">Login</a></li>
                 
@@ -78,7 +81,7 @@ $flash = pull_flash();
     <main>
       <!-- MEIO DA TELA -->
       <h1 class="h1"><img src="./icons/checkmofi.png" id="h1img" alt=""><br>Pedido registrado!</h1>
-      <p id="parágrafo"><?php echo e($flash['message'] ?? 'A simulação foi concluída com sucesso.'); ?><br>
+      <p id="parágrafo"><?php echo e($flash['message']); ?><br>
        Nenhuma cobrança real foi processada.</p>
       </h1> 
     </main>
@@ -130,8 +133,5 @@ $flash = pull_flash();
 
   <!--JavaScript at end of body f or optimized loading-->
   <script type="text/javascript" src="js/materialize.min.js"></script>
-
-  <!--LINK JAVA -->
-  <script src="./alljs/script.js"></script>
 </body>
   </html>

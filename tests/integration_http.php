@@ -377,6 +377,23 @@ try {
 
     $paymentPage = $customer->request('GET', 'tela_pagamento.php?produto_id=' . $orderProductId);
     assert_same_value(200, $paymentPage['status'], 'A tela de pedido não foi carregada.');
+
+    assert_redirect($customer->request('GET', 'paychecked.php'), 'home.php', 'A confirmação apareceu sem pedido.');
+    $refusedPayment = $customer->request('POST', 'pagamentobd.php', [
+        'csrf_token' => csrf_from($paymentPage['body']),
+        'id_produto' => $orderProductId,
+    ]);
+    assert_redirect(
+        $refusedPayment,
+        'tela_pagamento.php?produto_id=' . $orderProductId,
+        'O pedido sem endereço deveria ser recusado.'
+    );
+    assert_redirect(
+        $customer->request('GET', 'paychecked.php'),
+        'home.php',
+        'A confirmação apareceu depois de um pedido recusado.'
+    );
+
     $payment = $customer->request('POST', 'pagamentobd.php', [
         'csrf_token' => csrf_from($paymentPage['body']),
         'id_produto' => $orderProductId,
@@ -415,6 +432,32 @@ try {
         'A confirmação de sucesso não foi exibida.'
     );
     echo "PASS: pedido transacional, preço no servidor e baixa de estoque.\n";
+
+    $pages = ['paychecked.php' => $confirmation['body']];
+    foreach (['index.php', 'home.php', 'carrinho.php', 'tela_sobre.php'] as $page) {
+        $pages[$page] = $customer->request('GET', $page)['body'];
+    }
+
+    $brokenAssets = [];
+    foreach ($pages as $page => $html) {
+        preg_match_all('~<(?:script|link|img)\b[^>]*\s(?:src|href)="(?!https?:)([^"]+)"~', $html, $assets);
+        assert_true($assets[1] !== [], "Nenhum arquivo local encontrado em {$page}.");
+
+        foreach (array_unique($assets[1]) as $asset) {
+            if ($customer->request('GET', $asset)['status'] !== 200) {
+                $brokenAssets[] = "{$page}: {$asset}";
+            }
+        }
+
+        preg_match_all('~<a href="([^"]*)"[^>]*>Sobre</a>~', $html, $aboutLinks);
+        assert_same_value(
+            ['./tela_sobre.php'],
+            array_values(array_unique($aboutLinks[1])),
+            "O menu Sobre de {$page} deveria levar só à página Sobre."
+        );
+    }
+    assert_same_value([], $brokenAssets, 'Há páginas usando arquivos que não existem.');
+    echo "PASS: páginas da loja sem arquivo quebrado e com o menu Sobre correto.\n";
     echo "Integração HTTP com MariaDB: OK.\n";
 } catch (Throwable $exception) {
     fwrite(STDERR, "Integração HTTP com MariaDB: FALHOU. {$exception->getMessage()}\n");
